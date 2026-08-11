@@ -1,0 +1,40 @@
+name: release
+
+# Tag v* → verify manifest version matches → zip extension/ → upload to the
+# Chrome Web Store and publish. Same deploy model as the other templates:
+# deploying = pushing a tag; CI does the publishing. Review (hours–days for
+# simple diffs) happens on Google's side after publish is submitted.
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Manifest version must match the tag
+        run: |
+          v="$(jq -r .version extension/manifest.json)"
+          test "v$v" = "$GITHUB_REF_NAME" || {
+            echo "manifest.json version v$v != tag $GITHUB_REF_NAME" >&2; exit 1; }
+
+      - name: Load secrets
+        uses: 1password/load-secrets-action@v2
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+          # chrome-webstore-upload-cli reads exactly these env var names.
+          # Refs must match .env.tpl (CHANGEME after op-project-bootstrap).
+          EXTENSION_ID: op://CHANGEME-vault/CHANGEME-env-item/EXTENSION_ID
+          CLIENT_ID: op://CHANGEME-vault/CHANGEME-cws-item/CLIENT_ID
+          CLIENT_SECRET: op://CHANGEME-vault/CHANGEME-cws-item/CLIENT_SECRET
+          REFRESH_TOKEN: op://CHANGEME-vault/CHANGEME-cws-item/REFRESH_TOKEN
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Package
+        run: cd extension && zip -r ../extension.zip .
+
+      - name: Upload + publish
+        run: bunx chrome-webstore-upload-cli@3 upload --source extension.zip --auto-publish
