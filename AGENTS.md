@@ -55,9 +55,11 @@ Not done yet as of 2026-08-11. All click-ops, Alex-only:
 2. Put the ID in the project's `<Project> ENV` item (field EXTENSION_ID);
    fill `.env.tpl` refs; Alex runs `op-project-bootstrap` (1password skill)
    for the vault/SA/`OP_SERVICE_ACCOUNT_TOKEN` wiring.
-3. Add the extension ID to nix-config's `ExtensionInstallForcelist` block
-   (`hosts/macbook-air.nix`) — that's what actually installs it on the
-   machines. Manual installs are for non-Nix people.
+3. Add the extension ID to nix-config's `ExtensionSettings` block
+   (`hosts/macbook-air.nix`) as a `normal` entry — that's what actually
+   installs it on the machines (which run default-deny: an undeclared
+   extension can't even be installed manually). Manual installs are for
+   non-Nix people.
 4. Subsequent releases are pure `just deploy`.
 
 ## New-project checklist (delete this section when done)
