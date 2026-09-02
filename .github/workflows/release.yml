@@ -30,10 +30,10 @@ jobs:
           OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
           # chrome-webstore-upload-cli reads exactly these env var names.
           # Refs must match .env.tpl (CHANGEME after op-project-bootstrap).
-          EXTENSION_ID: op://CHANGEME-vault/CHANGEME-env-item/EXTENSION_ID
-          CLIENT_ID: op://CHANGEME-vault/CHANGEME-cws-item/CLIENT_ID
-          CLIENT_SECRET: op://CHANGEME-vault/CHANGEME-cws-item/CLIENT_SECRET
-          REFRESH_TOKEN: op://CHANGEME-vault/CHANGEME-cws-item/REFRESH_TOKEN
+          EXTENSION_ID: op://CHANGEME-vault/CHANGEME ENV/EXTENSION_ID
+          CLIENT_ID: op://CHANGEME-vault/CHANGEME CI Chrome Web Store OAuth Client/CLIENT_ID
+          CLIENT_SECRET: op://CHANGEME-vault/CHANGEME CI Chrome Web Store OAuth Client/CLIENT_SECRET
+          REFRESH_TOKEN: op://CHANGEME-vault/CHANGEME CI Chrome Web Store OAuth Client/REFRESH_TOKEN
 
       - uses: oven-sh/setup-bun@v2
 

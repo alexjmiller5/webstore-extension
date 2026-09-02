@@ -6,7 +6,7 @@
 # CLIENT_ID / CLIENT_SECRET / REFRESH_TOKEN: the Chrome Web Store API OAuth
 #   creds — ACCOUNT-level, shared by every webstore-extension project, live
 #   in the shared "Chrome Web Store" item (see AGENTS.md one-time setup).
-EXTENSION_ID=op://CHANGEME-vault/CHANGEME-env-item/EXTENSION_ID
-CLIENT_ID=op://CHANGEME-vault/CHANGEME-cws-item/CLIENT_ID
-CLIENT_SECRET=op://CHANGEME-vault/CHANGEME-cws-item/CLIENT_SECRET
-REFRESH_TOKEN=op://CHANGEME-vault/CHANGEME-cws-item/REFRESH_TOKEN
+EXTENSION_ID=op://CHANGEME-vault/CHANGEME ENV/EXTENSION_ID
+CLIENT_ID=op://CHANGEME-vault/CHANGEME CI Chrome Web Store OAuth Client/CLIENT_ID
+CLIENT_SECRET=op://CHANGEME-vault/CHANGEME CI Chrome Web Store OAuth Client/CLIENT_SECRET
+REFRESH_TOKEN=op://CHANGEME-vault/CHANGEME CI Chrome Web Store OAuth Client/REFRESH_TOKEN
