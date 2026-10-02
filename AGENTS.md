@@ -25,7 +25,9 @@ fresh-machine bootstraps). For personal never-published extensions use the
   (tags and pushes; CI publishes). Verify with `gh run watch <id>
   --exit-status`. Google reviews every submission — hours to days for
   simple diffs, longer for broad permissions; there is no fast lane. The
-  workflow succeeding means "submitted", not "live".
+  workflow succeeding means "submitted", not "live". The version moves only
+  in a release Alex asked for; when to release and which number: the
+  `semver` skill.
 - Permissions: request the minimum — every added permission re-triggers
   deeper review AND re-prompts users.
 
