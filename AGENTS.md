@@ -15,6 +15,10 @@ fresh-machine bootstraps). For personal never-published extensions use the
   idle — persist state in `chrome.storage`, never module globals).
 - `.github/workflows/release.yml` — tag `v*` → version check → zip → Web
   Store upload + publish via `chrome-webstore-upload-cli`.
+- **Version label**: any popup or options page shows the public version in
+  small muted text in its footer, read at run time from
+  `chrome.runtime.getManifest().version` (`manifest.json` is the single
+  version source) - never a hardcoded copy, no build or environment details.
 
 ## Publishing model
 
